@@ -675,7 +675,7 @@ function rowForCosting(c, withLoad){
     <td class="r tag-money">${money(num(c.total_run_cost))}</td>
     <td class="r tag-money"><b>${money(num(c.cost_per_tonne))}</b></td>
     <td><span class="pill ${st}">${esc((c.status||'DRAFT'))}</span></td>
-    <td class="r">${withLoad?`<button class="btn sm" onclick="loadCosting(${c.costing_id})">Load</button>`:''}</td>
+    <td class="r">${withLoad?`<button class="btn sm" onclick="loadCosting(${c.costing_id})">Load</button> ${st==='posted'?'':`<button class="btn sm danger" onclick="deleteCosting(${c.costing_id},'${esc(c.costing_ref||('#'+c.costing_id)).replace(/'/g,"\\'")}')">Delete</button>`}`:''}</td>
   </tr>`;
 }
 async function loadCosting(id){
@@ -687,6 +687,19 @@ async function loadCosting(id){
     toast('Loaded '+(c.costing_ref||('#'+id))+' — editing a copy.','ok');
     window.scrollTo({top:0,behavior:'smooth'});
   }catch(e){ toast('Load failed: '+e.message,'err'); }
+}
+async function deleteCosting(id, ref){
+  if(!confirm('Delete costing '+ref+'? This can\'t be undone.')) return;
+  try{
+    const res=await api('/api/production-costings/'+id,{method:'DELETE'});
+    const j=await res.json().catch(()=>({}));
+    if(res.ok && j.success){
+      toast('Deleted '+(j.costing_ref||ref),'ok');
+      loadSaved(document.getElementById('savedSearch').value||'');
+    } else {
+      toast('Delete failed: '+(j.error||('HTTP '+res.status)),'err');
+    }
+  }catch(e){ toast('Delete failed: '+e.message,'err'); }
 }
 
 /* ---------- PRODUCTION: import search ---------- */

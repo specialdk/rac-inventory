@@ -177,6 +177,39 @@ router.get('/:id', async (req, res) => {
 
 
 // ------------------------------------------------------------
+// DELETE /api/production-costings/:id   — delete a saved costing
+// Only DRAFT costings can be deleted. A POSTED costing is linked to a real
+// production run (posted_run_id) and stays for traceability — refuse those
+// with a clear error instead of silently allowing an orphaned link.
+// ------------------------------------------------------------
+router.delete('/:id', async (req, res) => {
+  try {
+    const existing = await query(
+      `SELECT costing_id, costing_ref, status FROM production_costings WHERE costing_id = $1`,
+      [req.params.id]
+    );
+
+    if (existing.rows.length === 0) {
+      return res.status(404).json({ error: 'Costing not found' });
+    }
+    if (existing.rows[0].status === 'POSTED') {
+      return res.status(409).json({
+        error: 'This costing has been posted to a production run and can\'t be deleted.'
+      });
+    }
+
+    await query(`DELETE FROM production_costings WHERE costing_id = $1`, [req.params.id]);
+
+    return res.json({ success: true, costing_id: existing.rows[0].costing_id, costing_ref: existing.rows[0].costing_ref });
+
+  } catch (err) {
+    console.error('DELETE /api/production-costings/:id failed:', err);
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+
+// ------------------------------------------------------------
 // markCostingPosted(client, costingId, runId)
 //
 // Called by the production-runs POST route (inside its transaction) when a
