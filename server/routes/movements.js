@@ -275,7 +275,8 @@ router.post("/sales", async (req, res) => {
 
     if (
       stockCheck.rows.length === 0 ||
-      parseFloat(stockCheck.rows[0].quantity) < quantity
+      Math.round(parseFloat(stockCheck.rows[0].quantity) * 100) <
+        Math.round(parseFloat(quantity) * 100)
     ) {
       throw new Error("Insufficient stock for this sale");
     }

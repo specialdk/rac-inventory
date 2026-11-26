@@ -580,7 +580,7 @@ function calculateNetWeight() {
 async function saveSales() {
   const grossWeight = parseFloat(document.getElementById("saleGrossWeight").value) || 0;
   const tareWeight = parseFloat(document.getElementById("saleTareWeight").value) || 0;
-  const netWeight = grossWeight - tareWeight;
+  const netWeight = Math.round((grossWeight - tareWeight) * 100) / 100;
 
   const formData = {
     movement_date: (() => {
