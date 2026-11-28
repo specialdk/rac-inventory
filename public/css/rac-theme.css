@@ -1,0 +1,346 @@
+/* ============================================================
+   RAC THEME — brand layer for the RAC Inventory System
+   Loads AFTER styles.css and overrides its look only.
+   Remove this file's <link> tag to return to the old look.
+   Palette: RAC brand kit (Earth Red, Deep Maroon, Cream,
+   Ash Black, Sun Yellow + Ochre, Sky Blue, Sunset Orange)
+   Fonts: Oswald (headings) + Quicksand (body)
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Quicksand:wght@400;500;600;700&display=swap");
+
+:root {
+  /* Brand palette */
+  --rac-earth-red: #7f2c2f;
+  --rac-earth-red-dark: #66222a;
+  --rac-maroon: #5c2b34;
+  --rac-cream: #f0ebe1;
+  --rac-ash: #1d2426;
+  --rac-sun: #f4c63f;
+  --rac-ochre: #cc9139;
+  --rac-sky: #a7bcc1;
+  --rac-sunset: #c9693c;
+  --rac-offwhite: #f6f5f2;
+  --rac-line: #e4ded3;
+
+  /* Re-map the existing variables so every page picks up the brand */
+  --primary-color: var(--rac-earth-red);
+  --primary-light: var(--rac-cream);
+  --success-color: #3f7d5a;
+  --warning-color: var(--rac-ochre);
+  --danger-color: #b42318;
+  --info-color: #4e6e77;
+  --dark: var(--rac-ash);
+  --gray-50: var(--rac-offwhite);
+  --gray-100: #efece6;
+  --gray-200: var(--rac-line);
+  --gray-300: #d3ccc0;
+  --gray-500: #6d6a64;
+  --gray-600: #55524d;
+  --gray-700: #3a3936;
+  --gray-900: var(--rac-ash);
+  --demand-color: var(--rac-maroon);
+  --demand-light: #f3e6e8;
+
+  --rac-radius: 10px;
+  --rac-shadow: 0 1px 2px rgba(29, 36, 38, 0.06), 0 2px 8px rgba(29, 36, 38, 0.04);
+  --rac-shadow-hover: 0 6px 18px rgba(29, 36, 38, 0.1);
+  --rac-focus: 0 0 0 3px rgba(127, 44, 47, 0.15);
+}
+
+/* ---------- Base ---------- */
+body {
+  font-family: "Quicksand", -apple-system, "Segoe UI", Arial, sans-serif;
+  font-weight: 500;
+  background-color: var(--rac-offwhite);
+  color: var(--rac-ash);
+}
+
+h1, h2, h3, h4,
+.page-title,
+.modal-title,
+.table-title,
+.action-card-title,
+.section-header h2 {
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  line-height: 1.15;
+}
+
+/* ---------- Header: Ash Black band ---------- */
+.header {
+  background: var(--rac-ash);
+  border-bottom: 4px solid var(--rac-earth-red);
+}
+
+.site-title h1 {
+  color: var(--rac-offwhite);
+  font-size: 22px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.site-title p {
+  color: var(--rac-sky);
+  font-size: 14px;
+}
+
+.stat-label {
+  color: var(--rac-sky);
+}
+
+.header .stat-value {
+  color: var(--rac-sun);
+  font-family: "Oswald", sans-serif;
+  font-weight: 500;
+}
+
+.user-info {
+  background: rgba(246, 245, 242, 0.08);
+  color: var(--rac-cream);
+  border: 1px solid rgba(246, 245, 242, 0.15);
+}
+
+/* ---------- Navigation ---------- */
+.nav {
+  background: #fff;
+  border-bottom: 1px solid var(--rac-line);
+  box-shadow: 0 1px 0 rgba(29, 36, 38, 0.03);
+}
+
+.nav-item {
+  font-family: "Oswald", sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-size: 15px;
+  border-bottom-width: 3px;
+}
+
+.nav-item:hover {
+  background: var(--rac-offwhite);
+}
+
+/* ---------- Page titles ---------- */
+.page-title {
+  font-size: 30px;
+  color: var(--rac-earth-red);
+  text-transform: uppercase;
+}
+
+.page-subtitle {
+  color: var(--gray-500);
+}
+
+/* ---------- KPI / stat cards ---------- */
+.stat-card {
+  background: #fff;
+  border: 1px solid var(--rac-line);
+  border-left: 4px solid var(--rac-sky);
+  border-radius: var(--rac-radius);
+  box-shadow: var(--rac-shadow);
+}
+
+.stat-card:hover {
+  box-shadow: var(--rac-shadow-hover);
+}
+
+.stat-card.primary { border-left-color: var(--rac-earth-red); }
+.stat-card.success { border-left-color: var(--success-color); }
+.stat-card.warning { border-left-color: var(--rac-sun); }
+.stat-card.info    { border-left-color: var(--rac-maroon); }
+
+.stat-card-title {
+  color: var(--gray-500);
+  letter-spacing: 0.8px;
+}
+
+.stat-card-value {
+  font-family: "Oswald", sans-serif;
+  font-weight: 500;
+  font-size: 34px;
+  color: var(--rac-ash);
+}
+
+/* ---------- Tables ---------- */
+.data-table {
+  border: 1px solid var(--rac-line);
+  border-radius: var(--rac-radius);
+  box-shadow: var(--rac-shadow);
+}
+
+.table-header {
+  background: var(--rac-cream);
+  border-bottom: 1px solid var(--rac-line);
+}
+
+.table-title {
+  font-size: 18px;
+  color: var(--rac-maroon);
+  text-transform: uppercase;
+}
+
+th,
+.data-table th,
+.movements-table thead th {
+  color: var(--gray-600);
+  letter-spacing: 0.8px;
+}
+
+.movements-table thead {
+  background-color: var(--rac-offwhite);
+}
+
+tbody tr:hover,
+.movements-table tbody tr:hover {
+  background: #faf8f4;
+}
+
+td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Inputs & focus ---------- */
+.form-control,
+.search-box,
+.search-bar input {
+  border-color: var(--gray-300);
+  border-radius: 8px;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 500;
+}
+
+.form-control:focus,
+.search-box:focus,
+.search-bar input:focus {
+  border-color: var(--rac-earth-red);
+  box-shadow: var(--rac-focus);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  border-radius: 8px;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  background: var(--rac-earth-red-dark);
+  box-shadow: 0 2px 6px rgba(127, 44, 47, 0.25);
+}
+
+.btn-success:hover {
+  background: #336a4b;
+}
+
+.btn-secondary {
+  border-color: var(--gray-300);
+  color: var(--rac-ash);
+}
+
+.btn-secondary:hover {
+  border-color: var(--rac-earth-red);
+  color: var(--rac-earth-red);
+}
+
+.btn-demand:hover {
+  background: #4a222a;
+  box-shadow: 0 4px 6px -1px rgba(92, 43, 52, 0.3);
+}
+
+.btn-info:hover {
+  background: #3e5960;
+  box-shadow: 0 2px 4px rgba(78, 110, 119, 0.25);
+}
+
+/* ---------- Operations action cards ---------- */
+.action-card {
+  border: 1px solid var(--rac-line);
+  border-radius: var(--rac-radius);
+  box-shadow: var(--rac-shadow);
+}
+
+.action-card:hover {
+  box-shadow: var(--rac-shadow-hover);
+}
+
+.action-card::before {
+  height: 5px;
+  background: var(--rac-sky);
+}
+
+.action-card.primary::before {
+  background: var(--rac-earth-red);
+}
+
+.action-card-title {
+  font-size: 20px;
+  text-transform: uppercase;
+  color: var(--rac-ash);
+}
+
+/* ---------- Status badges (softer, brand-toned) ---------- */
+.badge {
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.badge-success,
+.badge-normal     { background: #e3efe7; color: #2d5c41; }
+.badge-warning,
+.badge-primary    { background: #fbf0d3; color: #7a5410; }
+.badge-danger     { background: #f8e1df; color: #8f1c14; }
+.badge-info       { background: #e5edef; color: #3e5960; }
+.badge-secondary  { background: #ece8e1; color: #55524d; }
+.badge-purple,
+.badge-demand     { background: #f3e6e8; color: var(--rac-maroon); }
+
+/* Movement type badges */
+.badge-production { background: #f7e6dc; color: #8a4220; }
+.badge-dispatch   { background: #e5edef; color: #3e5960; }
+.badge-stockpile  { background: #e3efe7; color: #2d5c41; }
+
+/* ---------- Modals ---------- */
+.modal {
+  background: rgba(29, 36, 38, 0.55);
+}
+
+.modal-content {
+  border-radius: 12px;
+  box-shadow: 0 24px 48px rgba(29, 36, 38, 0.25);
+}
+
+.modal-title {
+  font-size: 22px;
+  color: var(--rac-earth-red);
+  text-transform: uppercase;
+}
+
+.modal-footer {
+  background: var(--rac-offwhite);
+}
+
+/* ---------- Maintenance sub-tabs ---------- */
+.sub-nav {
+  border-bottom: 1px solid var(--rac-line);
+}
+
+.sub-nav-item {
+  font-family: "Oswald", sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-size: 14px;
+}
+
+.section-header h2 {
+  color: var(--rac-earth-red);
+  text-transform: uppercase;
+}
+
+/* ---------- Loading spinner ---------- */
+.spinner {
+  border-top-color: var(--rac-earth-red);
+}
