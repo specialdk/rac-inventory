@@ -111,10 +111,10 @@ async function loadProducts() {
                     <td>
                         <button class="btn-icon" onclick="editProduct(${
                           product.product_id
-                        })" title="Edit">✏️</button>
+                        })" title="Edit"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>
                         <button class="btn-icon" onclick="deleteProduct(${
                           product.product_id
-                        })" title="Delete">🗑️</button>
+                        })" title="Delete"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg></button>
                     </td>
                 </tr>
             `;
@@ -301,10 +301,10 @@ async function loadCustomers() {
                     <td>
                         <button class="btn-icon" onclick="editCustomer(${
                           customer.customer_id
-                        })" title="Edit">✏️</button>
+                        })" title="Edit"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>
                         <button class="btn-icon" onclick="deleteCustomer(${
                           customer.customer_id
-                        })" title="Delete">🗑️</button>
+                        })" title="Delete"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg></button>
                     </td>
                 </tr>
             `;
@@ -465,10 +465,10 @@ async function loadLocations() {
                     <td>
                         <button class="btn-icon" onclick="editLocation(${
                           location.location_id
-                        })" title="Edit">✏️</button>
+                        })" title="Edit"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>
                         <button class="btn-icon" onclick="deleteLocation(${
                           location.location_id
-                        })" title="Delete">🗑️</button>
+                        })" title="Delete"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg></button>
                     </td>
                 </tr>
             `;
@@ -637,10 +637,10 @@ async function loadVehicles() {
                     <td>
                         <button class="btn-icon" onclick="editVehicle(${
                           vehicle.vehicle_id
-                        })" title="Edit">✏️</button>
+                        })" title="Edit"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>
                         <button class="btn-icon" onclick="deleteVehicle(${
                           vehicle.vehicle_id
-                        })" title="Delete">🗑️</button>
+                        })" title="Delete"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg></button>
                     </td>
                 </tr>
             `;
@@ -783,10 +783,10 @@ async function loadDrivers() {
                     <td>
                         <button class="btn-icon" onclick="editDriver(${
                           driver.driver_id
-                        })" title="Edit">✏️</button>
+                        })" title="Edit"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>
                         <button class="btn-icon" onclick="deleteDriver(${
                           driver.driver_id
-                        })" title="Delete">🗑️</button>
+                        })" title="Delete"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg></button>
                     </td>
                 </tr>
             `;
@@ -923,8 +923,8 @@ async function loadCarriers() {
         <tr>
           <td>${carrier.carrier_name}</td>
           <td>
-            <button class="btn-icon" onclick="editCarrier(${carrier.carrier_id})" title="Edit">✏️</button>
-            <button class="btn-icon" onclick="deleteCarrier(${carrier.carrier_id})" title="Delete">🗑️</button>
+            <button class="btn-icon" onclick="editCarrier(${carrier.carrier_id})" title="Edit"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>
+            <button class="btn-icon" onclick="deleteCarrier(${carrier.carrier_id})" title="Delete"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg></button>
           </td>
         </tr>
       `;
@@ -1101,12 +1101,12 @@ async function loadDeliveries() {
           <button class="btn-icon" onclick="editDelivery(${
             delivery.delivery_id
           })" title="Edit">
-            ✏️
+            <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
           </button>
           <button class="btn-icon" onclick="deleteDelivery(${
             delivery.delivery_id
           })" title="Delete">
-            🗑️
+            <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>
           </button>
         </td>
       </tr>
@@ -1240,8 +1240,8 @@ async function loadDeliveryRates() {
           </span>
         </td>
         <td>
-          <button class="btn-icon" onclick="editDeliveryRate(${rate.rate_id})" title="Edit">✏️</button>
-          <button class="btn-icon" onclick="deleteDeliveryRate(${rate.rate_id})" title="Delete">🗑️</button>
+          <button class="btn-icon" onclick="editDeliveryRate(${rate.rate_id})" title="Edit"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>
+          <button class="btn-icon" onclick="deleteDeliveryRate(${rate.rate_id})" title="Delete"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg></button>
         </td>
       </tr>
     `
@@ -1376,9 +1376,9 @@ async function loadPriceLists() {
           </span>
         </td>
         <td>
-          <button class="btn-icon" onclick="editPriceList(${pl.price_list_id})" title="Edit">✏️</button>
+          <button class="btn-icon" onclick="editPriceList(${pl.price_list_id})" title="Edit"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>
           <button class="btn-icon" onclick="setDefaultPriceList(${pl.price_list_id})" title="Set as Default">⭐</button>
-          <button class="btn-icon" onclick="deletePriceList(${pl.price_list_id})" title="Delete">🗑️</button>
+          <button class="btn-icon" onclick="deletePriceList(${pl.price_list_id})" title="Delete"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg></button>
         </td>
       </tr>
     `

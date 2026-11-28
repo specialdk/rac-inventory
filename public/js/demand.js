@@ -178,7 +178,7 @@ async function openDemandOrderForm() {
   document.getElementById("demandOrderFormModal").style.display = "flex";
   document.getElementById("demandOrderForm").reset();
   document.getElementById("demandFormTitle").textContent =
-    "➕ New Demand Order";
+    "New Demand Order";
 
   // Set default dates (build the string from LOCAL time, not toISOString/UTC —
   // UTC is still on yesterday's date until 9:30am Darwin time each morning)
@@ -362,7 +362,7 @@ async function editDemandOrder(demandOrderId) {
     // Open form and populate with existing data
     document.getElementById("demandOrderFormModal").style.display = "flex";
     document.getElementById("demandFormTitle").textContent =
-      "✏️ Edit Demand Order";
+      "Edit Demand Order";
 
     // Load dropdowns first
     populateDemandFormDropdowns();

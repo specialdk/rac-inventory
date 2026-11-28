@@ -976,3 +976,30 @@ a[style*="#007bff"] {
 .toggle-switch input:checked + .toggle-slider {
   background-color: var(--rac-earth-red);
 }
+
+/* ---------- Icon buttons (edit / delete / add / refresh) ---------- */
+button .ico,
+.badge .ico {
+  vertical-align: -3px;
+}
+
+.badge .ico {
+  width: 12px;
+  height: 12px;
+  margin-right: 2px;
+}
+
+.btn-icon {
+  color: var(--gray-500);
+  opacity: 1;
+}
+
+.btn-icon:hover {
+  color: var(--rac-earth-red);
+  transform: none;
+}
+
+.btn-icon[title="Delete"]:hover,
+.btn-icon[title="Remove"]:hover {
+  color: #b42318;
+}
