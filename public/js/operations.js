@@ -7,9 +7,39 @@ let customersData = [];
 let vehiclesData = [];
 let driversData = [];
 
+// Show/hide decimals on quantities (shared with the Dashboard, remembered in this browser)
+let showDecimals = true;
+try {
+  showDecimals = localStorage.getItem("racShowDecimals") !== "false";
+} catch (e) {}
+
+function fmtQty(value) {
+  const dp = showDecimals ? 2 : 0;
+  return parseFloat(value || 0).toLocaleString("en-AU", {
+    minimumFractionDigits: dp,
+    maximumFractionDigits: dp,
+  });
+}
+
+function updateDecimalsButton() {
+  const btn = document.getElementById("toggleDecimals");
+  if (btn) btn.textContent = showDecimals ? "Hide decimals" : "Show decimals";
+}
+
+function toggleDecimals() {
+  showDecimals = !showDecimals;
+  try {
+    localStorage.setItem("racShowDecimals", String(showDecimals));
+  } catch (e) {}
+  updateDecimalsButton();
+  displayMovements(allMovements);
+  loadStats();
+}
+
 // Initialize on page load
 document.addEventListener("DOMContentLoaded", async function () {
   setDefaultDate();
+  updateDecimalsButton();
   await loadDropdowns();
   populateCustomerFilter();
   await loadStats();
@@ -245,7 +275,7 @@ async function loadStockpileDropdown(
           const qty = parseFloat(stock.quantity) || 0;
           saleFromSelect.add(
             new Option(
-              `${stock.location_name} (${qty.toFixed(1)}t available)`,
+              `${stock.location_name} (${qty.toFixed(2)}t available)`,
               stock.location_id
             )
           );
@@ -314,8 +344,8 @@ async function loadStats() {
     const todayProdElement = document.getElementById("todayProduction");
     const todaySalesElement = document.getElementById("todaySales");
 
-    if (todayProdElement) todayProdElement.textContent = prodTotal.toFixed(1);
-    if (todaySalesElement) todaySalesElement.textContent = salesTotal.toFixed(1);
+    if (todayProdElement) todayProdElement.textContent = fmtQty(prodTotal) + " t";
+    if (todaySalesElement) todaySalesElement.textContent = fmtQty(salesTotal) + " t";
   } catch (error) {
     console.error("Error loading stats:", error);
   }
@@ -384,7 +414,7 @@ async function loadRecentMovements() {
           : "-"
       }</td>
         <td>${movement.to_location_name || movement.from_location_name || "-"}</td>
-        <td class="text-right">${parseFloat(movement.quantity).toFixed(1)}t</td>
+        <td class="text-right">${fmtQty(movement.quantity)}t</td>
         <td class="text-muted">${movement.reference_number || "-"}</td>
       `;
 
@@ -716,7 +746,7 @@ function closeDocketModal() {
 // ============================================
 let allMovements = [];
 let currentPage = 1;
-const PAGE_SIZE = 25;
+const PAGE_SIZE = 100;
 
 async function loadRecentMovementsWithFilter(page = 1) {
   try {
@@ -913,12 +943,12 @@ function displayMovements(movements) {
     // For ADJUSTMENTs the quantity is stored as an absolute value; the
     // direction lives in from/to location (from-only = decrease, to-only =
     // increase). Show an explicit +/− so a −600 can't be mistaken for a +600.
-    let qtyDisplay = `${parseFloat(movement.quantity).toFixed(1)}t`;
+    let qtyDisplay = `${fmtQty(movement.quantity)}t`;
     if (movement.movement_type === "ADJUSTMENT") {
       const isDecrease = movement.from_location_id && !movement.to_location_id;
       const sign = isDecrease ? "−" : "+";
       const qtyColor = isDecrease ? "#dc2626" : "#16a34a";
-      qtyDisplay = `<span style="color:${qtyColor};font-weight:600;">${sign}${parseFloat(movement.quantity).toFixed(1)}t</span>`;
+      qtyDisplay = `<span style="color:${qtyColor};font-weight:600;">${sign}${fmtQty(movement.quantity)}t</span>`;
     }
 
     row.innerHTML = `
@@ -1063,7 +1093,7 @@ async function loadTransferLocations() {
       const stock = locationsWithStock.find((s) => s.location_id === location.location_id);
       const qty = stock ? parseFloat(stock.quantity) || 0 : 0;
       if (qty > 0) {
-        fromSelect.add(new Option(`${location.location_name} (${qty.toFixed(1)}t available)`, location.location_id));
+        fromSelect.add(new Option(`${location.location_name} (${qty.toFixed(2)}t available)`, location.location_id));
       } else {
         fromSelect.add(new Option(location.location_name, location.location_id));
       }
@@ -1402,7 +1432,7 @@ async function loadDemandOrdersForSale() {
       const remaining = parseFloat(order.quantity) - parseFloat(order.fulfilled_quantity || 0);
       if (remaining > 0) {
         const option = new Option(
-          `${order.order_number} | ${order.customer_name} | ${order.product_name} | ${remaining.toFixed(1)}t remaining${order.po_number ? ' | PO: ' + order.po_number : ''}`,
+          `${order.order_number} | ${order.customer_name} | ${order.product_name} | ${remaining.toFixed(2)}t remaining${order.po_number ? ' | PO: ' + order.po_number : ''}`,
           order.demand_order_id
         );
         option.dataset.customerId = order.customer_id;

@@ -221,6 +221,23 @@ h1, h2, h3, h4,
   box-shadow: var(--rac-focus);
 }
 
+/* Plain primary buttons used without the .btn class (e.g. Maintenance "Add") */
+button.btn-primary:not(.btn) {
+  padding: 0.55rem 1.1rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--rac-earth-red);
+  color: #fff;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button.btn-primary:not(.btn):hover {
+  background: var(--rac-earth-red-dark);
+}
+
 button.btn-secondary:not(.btn) {
   padding: 0.55rem 1rem;
   border: 1px solid var(--gray-300);
@@ -368,6 +385,7 @@ td {
 
 /* Movement type badges */
 .badge-production { background: #f7e6dc; color: #8a4220; }
+.badge-info-dark  { background: #dfe6f0; color: #2f4a6b; } /* TRANSFER */
 .badge-dispatch   { background: #e5edef; color: #3e5960; }
 .badge-stockpile  { background: #e3efe7; color: #2d5c41; }
 
@@ -668,4 +686,122 @@ body:has(#movementsTableContainer) .table-header {
   border-top: 1px solid var(--rac-line);
   margin-top: 0 !important;
   padding: 8px 1rem !important;
+}
+
+/* ============================================================
+   COMPACT LAYOUT — Maintenance page
+   Hook: the active Maintenance tab. Sub-tabs slimmer; each list
+   scrolls inside its own box with headings pinned.
+   ============================================================ */
+body:has(.nav-item.active[href="maintenance.html"]) .sub-nav-item {
+  padding: 0.6rem 1rem;
+}
+
+body:has(.nav-item.active[href="maintenance.html"]) .container {
+  padding: 1rem 2rem;
+}
+
+body:has(.nav-item.active[href="maintenance.html"]) .section-header {
+  margin-bottom: 0.75rem;
+}
+
+body:has(.nav-item.active[href="maintenance.html"]) .section-header h2 {
+  font-size: 1.35rem;
+}
+
+body:has(.nav-item.active[href="maintenance.html"]) .search-bar {
+  margin-bottom: 0.75rem;
+}
+
+body:has(.nav-item.active[href="maintenance.html"]) .search-bar input {
+  padding: 0.55rem 0.9rem;
+  border-color: var(--gray-300);
+  font-family: "Quicksand", sans-serif;
+  font-weight: 500;
+}
+
+body:has(.nav-item.active[href="maintenance.html"]) .data-table {
+  max-height: calc(100vh - 290px);
+  min-height: 220px;
+  overflow-y: auto;
+}
+
+body:has(.nav-item.active[href="maintenance.html"]) .data-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--rac-cream);
+  white-space: nowrap;
+  padding: 0.6rem 1rem;
+}
+
+body:has(.nav-item.active[href="maintenance.html"]) .data-table tbody td {
+  padding: 0.45rem 1rem;
+}
+
+/* ============================================================
+   COMPACT LAYOUT — Reports page
+   Hook: the active Reports tab. Six report cards in a 3 x 2 grid,
+   the "Available / Active / Coming soon" counters hidden, and the
+   rainbow feature tags toned down to neutral chips.
+   ============================================================ */
+body:has(.nav-item.active[href="reports.html"]) .container {
+  padding: 1rem 2rem;
+}
+
+body:has(.nav-item.active[href="reports.html"]) .page-header,
+body:has(.nav-item.active[href="reports.html"]) .stats-grid {
+  display: none;
+}
+
+body:has(.nav-item.active[href="reports.html"]) .action-cards {
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+body:has(.nav-item.active[href="reports.html"]) .action-card {
+  min-height: 0;
+  padding: 1.25rem 1.25rem 1rem;
+  justify-content: flex-start;
+}
+
+body:has(.nav-item.active[href="reports.html"]) .action-card-icon {
+  font-size: 30px;
+  margin-bottom: 0.4rem;
+}
+
+body:has(.nav-item.active[href="reports.html"]) .action-card-title {
+  font-size: 18px;
+  margin-bottom: 0.35rem;
+}
+
+body:has(.nav-item.active[href="reports.html"]) .action-card-description {
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+body:has(.nav-item.active[href="reports.html"]) .action-card > div[style*="margin-top"] {
+  margin-top: 0.6rem !important;
+}
+
+body:has(.nav-item.active[href="reports.html"]) .action-card .badge[style] {
+  background: var(--rac-offwhite) !important;
+  color: var(--gray-700) !important;
+  border: 1px solid var(--rac-line);
+  font-size: 11px;
+}
+
+body:has(.nav-item.active[href="reports.html"]) .data-table[style*="margin-top"] {
+  margin-top: 0 !important;
+  max-height: calc(100vh - 625px);
+  min-height: 160px;
+  overflow-y: auto;
+}
+
+body:has(.nav-item.active[href="reports.html"]) .data-table .table-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.6rem 1.25rem;
 }
