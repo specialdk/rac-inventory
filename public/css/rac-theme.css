@@ -86,8 +86,18 @@ h1, h2, h3, h4,
   font-size: 14px;
 }
 
-.stat-label {
+.header .stat-label {
   color: var(--rac-sky);
+}
+
+/* RAC logo in the header (logo has a white background, so it sits on a light chip) */
+.header img.logo {
+  height: 48px;
+  width: auto;
+  background: #fff;
+  padding: 4px 10px;
+  border-radius: 8px;
+  display: block;
 }
 
 .header .stat-value {
@@ -161,6 +171,65 @@ h1, h2, h3, h4,
   font-weight: 500;
   font-size: 34px;
   color: var(--rac-ash);
+}
+
+/* Dashboard KPI cards (icon / label / value markup) */
+.stat-card .stat-icon {
+  font-size: 20px;
+  opacity: 0.55;
+  margin-bottom: 0.5rem;
+}
+
+.stat-card .stat-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.stat-card .stat-value {
+  font-family: "Oswald", sans-serif;
+  font-weight: 500;
+  font-size: 34px;
+  color: var(--rac-ash);
+  line-height: 1.1;
+  margin-top: 0.35rem;
+}
+
+/* Dashboard section toolbar (search + refresh) */
+.section-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.search-input {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--gray-300);
+  border-radius: 8px;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  width: 240px;
+  background: #fff;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--rac-earth-red);
+  box-shadow: var(--rac-focus);
+}
+
+button.btn-secondary:not(.btn) {
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--gray-300);
+  border-radius: 8px;
+  background: #fff;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
 }
 
 /* ---------- Tables ---------- */
@@ -343,4 +412,142 @@ td {
 /* ---------- Loading spinner ---------- */
 .spinner {
   border-top-color: var(--rac-earth-red);
+}
+/* ---------- Loading / login screen (index.html, login.html) ---------- */
+html body:has(.loading-container) {
+  background: var(--rac-ash);
+  font-family: "Quicksand", sans-serif;
+}
+
+.loading-container {
+  border-top: 6px solid var(--rac-earth-red);
+  border-radius: 12px;
+}
+
+.loading-container img.loading-logo {
+  height: 64px;
+  width: auto;
+  display: block;
+  margin: 0 auto 1rem;
+}
+
+html body .loading-container h1 {
+  font-family: "Oswald", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--rac-earth-red);
+}
+
+html body .loading-container .spinner {
+  border-top-color: var(--rac-earth-red);
+}
+
+html body .loading-container .loading-text {
+  color: var(--rac-earth-red);
+}
+
+/* ============================================================
+   COMPACT LAYOUT — fit the Dashboard on one screen
+   Header/nav slimmed everywhere; Dashboard-only rules use
+   body:has(#stockTableContainer). The stock table scrolls
+   inside itself if it ever outgrows the screen.
+   ============================================================ */
+.header-content {
+  padding: 0.5rem 2rem;
+}
+
+.header img.logo {
+  height: 40px;
+}
+
+.site-title h1 {
+  font-size: 19px;
+  margin-bottom: 0;
+}
+
+.site-title p {
+  font-size: 13px;
+}
+
+.header .stat-value {
+  font-size: 20px;
+}
+
+.user-info {
+  padding: 0.35rem 0.8rem;
+  font-size: 14px;
+}
+
+.nav-item {
+  padding: 0.7rem 1.4rem;
+}
+
+/* --- Dashboard only --- */
+body:has(#stockTableContainer) .container {
+  padding: 1rem 2rem;
+}
+
+body:has(#stockTableContainer) .page-header {
+  display: none; /* the Dashboard tab already says where you are */
+}
+
+body:has(#stockTableContainer) .stats-grid {
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+body:has(#stockTableContainer) .stat-card {
+  padding: 0.75rem 1rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.75rem;
+  align-items: center;
+}
+
+body:has(#stockTableContainer) .stat-card .stat-icon {
+  font-size: 22px;
+  margin: 0;
+}
+
+body:has(#stockTableContainer) .stat-card .stat-value {
+  font-size: 28px;
+  margin-top: 0.1rem;
+}
+
+body:has(#stockTableContainer) .section-header {
+  margin-bottom: 0.6rem;
+}
+
+body:has(#stockTableContainer) .section-header h2 {
+  font-size: 1.3rem;
+}
+
+/* Table fills the rest of the screen; scrolls inside if needed */
+#stockTableContainer {
+  max-height: calc(100vh - 290px);
+  overflow-y: auto;
+}
+
+#stockTableContainer thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--rac-cream);
+  padding: 0.55rem 0.75rem;
+  white-space: nowrap;
+}
+
+#stockTableContainer tbody tr,
+#stockTableContainer tbody tr.product-row {
+  height: 31px !important;
+}
+
+#stockTableContainer tbody td {
+  padding: 0.25rem 0.75rem !important;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+#stockTableContainer .badge {
+  padding: 0.15rem 0.6rem;
 }
