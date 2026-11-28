@@ -551,3 +551,121 @@ body:has(#stockTableContainer) .section-header h2 {
 #stockTableContainer .badge {
   padding: 0.15rem 0.6rem;
 }
+/* ============================================================
+   COMPACT LAYOUT — Quarry Operations page
+   Uses body:has(#movementsTableContainer). Action cards become
+   slim tiles; the movements list scrolls inside its own box
+   with headings pinned at the top and paging pinned at the bottom.
+   ============================================================ */
+body:has(#movementsTableContainer) .container {
+  padding: 1rem 2rem;
+}
+
+body:has(#movementsTableContainer) .page-header {
+  display: none; /* the Operations tab already says where you are */
+}
+
+/* Action cards -> slim tiles: icon left, title + one-line description */
+body:has(#movementsTableContainer) .action-cards {
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+body:has(#movementsTableContainer) .action-card {
+  min-height: 0;
+  padding: 0.85rem 1rem 0.75rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.75rem;
+  align-items: center;
+  text-align: left;
+}
+
+body:has(#movementsTableContainer) .action-card::before {
+  height: 4px;
+}
+
+body:has(#movementsTableContainer) .action-card:hover {
+  transform: translateY(-2px);
+}
+
+body:has(#movementsTableContainer) .action-card-icon {
+  grid-row: 1 / span 2;
+  font-size: 30px;
+  margin: 0;
+}
+
+body:has(#movementsTableContainer) .action-card-title {
+  font-size: 17px;
+  line-height: 1.1;
+  margin: 0 0 0.15rem;
+}
+
+body:has(#movementsTableContainer) .action-card-description {
+  font-size: 13px;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Today's figures -> slim cards */
+body:has(#movementsTableContainer) .stats-grid {
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+body:has(#movementsTableContainer) .stat-card {
+  padding: 0.65rem 1rem;
+}
+
+body:has(#movementsTableContainer) .stat-card-header {
+  margin-bottom: 0;
+}
+
+body:has(#movementsTableContainer) .stat-card-icon {
+  font-size: 16px;
+}
+
+body:has(#movementsTableContainer) .stat-card-value {
+  font-size: 24px;
+  line-height: 1.15;
+}
+
+body:has(#movementsTableContainer) .table-header {
+  padding: 0.6rem 1.25rem;
+}
+
+/* Movements list scrolls inside its own box */
+#movementsTableContainer {
+  max-height: calc(100vh - 425px);
+  min-height: 260px;
+  overflow-y: auto;
+}
+
+#movementsTableContainer .movements-table thead {
+  background: var(--rac-cream);
+}
+
+#movementsTableContainer .movements-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--rac-cream);
+  white-space: nowrap;
+}
+
+#movementsTableContainer .movements-table tbody td {
+  padding: 0.45rem 1rem;
+}
+
+#movementsPagination {
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+  border-top: 1px solid var(--rac-line);
+  margin-top: 0 !important;
+  padding: 8px 1rem !important;
+}
