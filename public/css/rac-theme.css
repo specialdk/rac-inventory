@@ -693,8 +693,20 @@ body:has(#movementsTableContainer) .table-header {
    Hook: the active Maintenance tab. Sub-tabs slimmer; each list
    scrolls inside its own box with headings pinned.
    ============================================================ */
+body:has(.nav-item.active[href="maintenance.html"]) .sub-nav {
+  justify-content: space-between;
+  scrollbar-width: none; /* Firefox: no chunky scrollbar */
+}
+
+body:has(.nav-item.active[href="maintenance.html"]) .sub-nav::-webkit-scrollbar {
+  display: none; /* Chrome / Edge: no chunky scrollbar */
+}
+
 body:has(.nav-item.active[href="maintenance.html"]) .sub-nav-item {
-  padding: 0.6rem 1rem;
+  padding: 0.6rem 0.55rem;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+  gap: 0.35rem;
 }
 
 body:has(.nav-item.active[href="maintenance.html"]) .container {
