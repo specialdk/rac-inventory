@@ -21,17 +21,17 @@
             <div class="stat-label">Total Inventory Value</div>
             <div class="stat-value" id="totalValue">$0</div>
           </div>
-          <div class="user-info"><span>👤</span><span>Admin User</span></div>
+          <div class="user-info"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Admin User</span></div>
         </div>
       </div>
     </header>
 
     <nav class="nav">
       <div class="nav-content">
-        <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
-        <a href="operations.html" class="nav-item active">⚙️ Operations</a>
-        <a href="maintenance.html" class="nav-item">🔧 Maintenance</a>
-        <a href="reports.html" class="nav-item">📈 Reports</a>
+        <a href="dashboard.html" class="nav-item"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg> Dashboard</a>
+        <a href="operations.html" class="nav-item active"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13v10H1z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="5.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg> Operations</a>
+        <a href="maintenance.html" class="nav-item"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg> Maintenance</a>
+        <a href="reports.html" class="nav-item"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/></svg> Reports</a>
       </div>
     </nav>
 
@@ -43,33 +43,33 @@
 
       <div class="action-cards">
         <div class="action-card primary" onclick="window.location.href='production.html'">
-          <div class="action-card-icon">📦</div>
+          <div class="action-card-icon"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg></div>
           <div class="action-card-title">Production Entry</div>
           <div class="action-card-description">Cost a run in the Sandpit, or record a real production run — import a saved costing</div>
         </div>
         
         <div class="action-card demand" onclick="openDemandManagement()">
-          <div class="action-card-icon">📋</div>
+          <div class="action-card-icon"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 11h6M9 15h4"/></svg></div>
           <div class="action-card-title">Manage Demands</div>
           <div class="action-card-description">Create, edit, and cancel forward orders</div>
         </div>
         <div class="action-card success" onclick="openSalesModal()">
-          <div class="action-card-icon">💰</div>
+          <div class="action-card-icon"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
           <div class="action-card-title">Sales Entry</div>
           <div class="action-card-description">Record customer sales and deliveries</div>
         </div>
         <div class="action-card info" onclick="window.location.href='stocktake.html'">
-          <div class="action-card-icon">📊</div>
+          <div class="action-card-icon"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 13l2 2 4-4"/></svg></div>
           <div class="action-card-title">Stocktake</div>
           <div class="action-card-description">Adjust inventory to match physical stocktake</div>
         </div>
         <div class="action-card warning" onclick="openAdjustmentModal()">
-          <div class="action-card-icon">⚖️</div>
+          <div class="action-card-icon"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L3 8l4 4"/><path d="M3 8h13"/><path d="M17 20l4-4-4-4"/><path d="M21 16H8"/></svg></div>
           <div class="action-card-title">Stock Adjustment</div>
           <div class="action-card-description">Adjust stock levels or transfer between locations</div>
         </div>
         <div class="action-card info" onclick="openTareWeightModal()">
-          <div class="action-card-icon">🚛</div>
+          <div class="action-card-icon"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10"/><path d="M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></div>
           <div class="action-card-title">Record Tare Weight</div>
           <div class="action-card-description">Register incoming truck tare weights at weighbridge</div>
         </div>
@@ -77,19 +77,19 @@
 
       <div class="stats-grid">
         <div class="stat-card primary">
-          <div class="stat-card-header"><div class="stat-card-title">Today's Production</div><div class="stat-card-icon">📈</div></div>
+          <div class="stat-card-header"><div class="stat-card-title">Today's Production</div><div class="stat-card-icon"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div></div>
           <div class="stat-card-value" id="todayProduction">0.0 tonnes</div>
         </div>
         <div class="stat-card info">
-          <div class="stat-card-header"><div class="stat-card-title">Today's Sales</div><div class="stat-card-icon">💰</div></div>
+          <div class="stat-card-header"><div class="stat-card-title">Today's Sales</div><div class="stat-card-icon"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div></div>
           <div class="stat-card-value" id="todaySales">0.0 tonnes</div>
         </div>
         <div class="stat-card success">
-          <div class="stat-card-header"><div class="stat-card-title">Active Vehicles</div><div class="stat-card-icon">🚛</div></div>
+          <div class="stat-card-header"><div class="stat-card-title">Active Vehicles</div><div class="stat-card-icon"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13v10H1z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="5.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg></div></div>
           <div class="stat-card-value" id="activeVehicles">-</div>
         </div>
         <div class="stat-card warning">
-          <div class="stat-card-header"><div class="stat-card-title">Active Operators</div><div class="stat-card-icon">👷</div></div>
+          <div class="stat-card-header"><div class="stat-card-title">Active Operators</div><div class="stat-card-icon"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 13.5a6 6 0 0 1 4 6.5"/></svg></div></div>
           <div class="stat-card-value" id="activeOperators">-</div>
         </div>
       </div>

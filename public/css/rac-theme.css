@@ -845,3 +845,134 @@ body:has(.nav-item.active[href="reports.html"]) .data-table .table-header {
   z-index: 1;
   padding: 0.6rem 1.25rem;
 }
+
+/* ============================================================
+   COLOUR BUDGET + LIGHT HEADER (Option B)
+   90% neutrals; Earth Red = RAC / action; Sun Yellow retired from
+   the header; colour only where something needs attention.
+   ============================================================ */
+
+/* ---------- Line icons (replace emojis) ---------- */
+.ico {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  vertical-align: -3px;
+}
+
+.nav-item .ico { width: 17px; height: 17px; opacity: 0.75; }
+.nav-item.active .ico { opacity: 1; }
+.sub-nav-item .ico { width: 15px; height: 15px; opacity: 0.7; }
+.sub-nav-item.active .ico { opacity: 1; }
+.user-info .ico { width: 16px; height: 16px; }
+
+.stat-icon,
+.stat-card-icon {
+  color: var(--rac-earth-red);
+  opacity: 1 !important;
+}
+
+.stat-card .stat-icon .ico { width: 24px; height: 24px; stroke-width: 1.6; }
+.stat-card-icon .ico { width: 18px; height: 18px; }
+
+.action-card-icon {
+  color: var(--rac-earth-red);
+  opacity: 1;
+  line-height: 0;
+}
+
+.action-card-icon .ico { width: 34px; height: 34px; stroke-width: 1.5; }
+body:has(#movementsTableContainer) .action-card-icon .ico { width: 28px; height: 28px; }
+
+/* ---------- Light header ---------- */
+.header {
+  background: #fff;
+  border-top: 4px solid var(--rac-earth-red);
+  border-bottom: 1px solid var(--rac-line);
+}
+
+.header img.logo {
+  background: none;
+  padding: 0;
+  height: 46px;
+  border-radius: 0;
+}
+
+.site-title {
+  border-left: 1px solid var(--rac-line);
+  padding-left: 1rem;
+}
+
+.site-title h1 { color: var(--rac-ash); }
+.site-title p,
+.header .stat-label { color: var(--gray-500); }
+.header .stat-value { color: var(--rac-earth-red); }
+
+.user-info {
+  background: var(--rac-offwhite);
+  color: var(--rac-ash);
+  border: 1px solid var(--rac-line);
+}
+
+/* ---------- Cards: neutral edges, no rainbow ---------- */
+.stat-card,
+.stat-card.primary,
+.stat-card.success,
+.stat-card.warning,
+.stat-card.info {
+  border-left: 1px solid var(--rac-line);
+}
+
+.action-card::before,
+.action-card.primary::before,
+.action-card.success::before,
+.action-card.demand::before,
+.action-card.info::before,
+.action-card.warning::before {
+  background: var(--rac-line);
+}
+
+.action-card:hover::before { background: var(--rac-earth-red); }
+.action-card:hover,
+.action-card.primary:hover,
+.action-card.success:hover,
+.action-card.demand:hover { border-color: var(--gray-300); }
+
+/* ---------- Category labels: plain grey small caps ---------- */
+.badge-aggregates, .badge-dirt, .badge-dust, .badge-sand, .badge-road_base,
+.badge-rock_armor, .badge-overburden, .badge-mulch,
+.badge-production, .badge-stockpile, .badge-dispatch,
+.badge-truck, .badge-loader, .badge-excavator, .badge-grader, .badge-other,
+.badge-major_project, .badge-construction, .badge-rac_internal, .badge-retail {
+  background: none !important;
+  color: var(--gray-500) !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* ---------- Status: quiet when OK, coloured only when it matters ---------- */
+#stockTableContainer .badge-success,
+body:has(.nav-item.active[href="maintenance.html"]) .data-table .badge-success {
+  background: none !important;
+  color: var(--gray-500) !important;
+  font-weight: 600;
+}
+
+#stockTableContainer .badge-danger { background: #f6dedd; color: #8f1c14; }
+#stockTableContainer .badge-warning { background: #fbf0d3; color: #7a5410; }
+#stockTableContainer td[style*="color: red"] { color: #b42318 !important; font-weight: 700; }
+#stockTableContainer tbody tr:nth-child(even) { background: #fbfaf7; }
+
+/* ---------- Links and switches in brand colour ---------- */
+span[style*="#007bff"],
+a[style*="#007bff"] {
+  color: var(--rac-earth-red) !important;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background-color: var(--rac-earth-red);
+}
