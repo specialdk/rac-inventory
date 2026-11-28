@@ -4,6 +4,13 @@
 let stockData = [];
 let currentFilter = null; // Track current group filter
 
+// Show/hide decimals on quantities and totals (remembered in this browser)
+let showDecimals = true;
+try {
+  showDecimals = localStorage.getItem("racShowDecimals") !== "false";
+} catch (e) {}
+const decimalPlaces = () => (showDecimals ? 2 : 0);
+
 // Initialize page
 document.addEventListener("DOMContentLoaded", function () {
   loadDashboardStats();
@@ -22,23 +29,44 @@ document.addEventListener("DOMContentLoaded", function () {
       loadStockData();
     });
   }
+
+  // Add event listener for show/hide decimals button
+  const decimalsBtn = document.getElementById("toggleDecimals");
+  if (decimalsBtn) {
+    updateDecimalsButton();
+    decimalsBtn.addEventListener("click", () => {
+      showDecimals = !showDecimals;
+      try {
+        localStorage.setItem("racShowDecimals", String(showDecimals));
+      } catch (e) {}
+      updateDecimalsButton();
+      filterStock(); // re-draw cards + table, keeping any group filter/search
+      loadDashboardStats(); // re-draw MTD figures
+    });
+  }
 });
+
+// Update the show/hide decimals button label
+function updateDecimalsButton() {
+  const btn = document.getElementById("toggleDecimals");
+  if (btn) btn.textContent = showDecimals ? "Hide decimals" : "Show decimals";
+}
 
 // Format currency
 function formatCurrency(value) {
   return new Intl.NumberFormat("en-AU", {
     style: "currency",
     currency: "AUD",
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
+    minimumFractionDigits: decimalPlaces(),
+    maximumFractionDigits: decimalPlaces(),
   }).format(parseFloat(value || 0));
 }
 
 // Format number with 1 decimal
 function formatNumber(value) {
   return parseFloat(value || 0).toLocaleString("en-AU", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
+    minimumFractionDigits: decimalPlaces(),
+    maximumFractionDigits: decimalPlaces(),
   });
 }
 
