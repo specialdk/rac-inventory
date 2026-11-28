@@ -29,13 +29,17 @@ function formatCurrency(value) {
   return new Intl.NumberFormat("en-AU", {
     style: "currency",
     currency: "AUD",
-    minimumFractionDigits: 0,
-  }).format(value);
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(parseFloat(value || 0));
 }
 
 // Format number with 1 decimal
 function formatNumber(value) {
-  return parseFloat(value || 0).toFixed(1);
+  return parseFloat(value || 0).toLocaleString("en-AU", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
 }
 
 // Format family group name for display
