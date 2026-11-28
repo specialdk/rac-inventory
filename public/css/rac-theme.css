@@ -720,8 +720,36 @@ body:has(.nav-item.active[href="maintenance.html"]) .search-bar input {
   font-weight: 500;
 }
 
+/* Search box moves up into the section header row (centred) */
+body:has(.nav-item.active[href="maintenance.html"]) .maintenance-section:has(> .search-bar) {
+  position: relative;
+}
+
+body:has(.nav-item.active[href="maintenance.html"]) .maintenance-section > .search-bar {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(420px, 32%);
+  margin: 0;
+}
+
+body:has(.nav-item.active[href="maintenance.html"]) .maintenance-section > .search-bar input {
+  width: 100%;
+  max-width: none;
+}
+
+body:has(.nav-item.active[href="maintenance.html"]) .section-header {
+  min-height: 42px;
+}
+
+/* Edit / delete icons always side by side, so rows stay one line high */
+body:has(.nav-item.active[href="maintenance.html"]) .data-table td:last-child {
+  white-space: nowrap;
+}
+
 body:has(.nav-item.active[href="maintenance.html"]) .data-table {
-  max-height: calc(100vh - 290px);
+  max-height: calc(100vh - 262px);
   min-height: 220px;
   overflow-y: auto;
 }
