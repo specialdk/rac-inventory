@@ -315,10 +315,10 @@ function renderStockTable(data) {
         <td style="text-align: right; padding: 0.4rem 0.5rem; ${demandColor}">${formatNumber(
       item.total_demand
     )}</td>
-        <td style="text-align: right">$${item.weighted_avg_cost.toFixed(2)}</td>
-        <td style="text-align: right">$${parseFloat(
-          item.standard_sales_price || 0
-        ).toFixed(2)}</td>
+        <td style="text-align: right">${formatCurrency(item.weighted_avg_cost)}</td>
+        <td style="text-align: right">${formatCurrency(
+          item.standard_sales_price
+        )}</td>
         <td style="text-align: right; padding: 0.4rem 0.5rem;">${formatCurrency(
           item.total_value
         )}</td>
