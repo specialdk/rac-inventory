@@ -1,0 +1,81 @@
+/* ============================================================
+   RAC THEME — Production page (production.html)
+   That page carries its own stylesheet; this file loads after it
+   and re-maps its colours and fonts to the RAC brand.
+   Sandpit stays dark-striped with a Sun Yellow tag; Production
+   (live, posts stock) uses an Earth Red bar so the two modes are
+   never confused.
+   ============================================================ */
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Quicksand:wght@400;500;600;700&display=swap");
+
+:root {
+  --orange: #7f2c2f;        /* Earth Red */
+  --orange-dark: #66222a;
+  --orange-soft: #f3e7e5;
+  --ink: #1d2426;           /* Ash Black */
+  --muted: #6d6a64;
+  --line: #e4ded3;
+  --bg: #f6f5f2;            /* Off White */
+  --sand: #f0ebe1;          /* Cream */
+  --green: #3f7d5a;
+  --green-soft: #e3efe7;
+  --red: #b42318;
+  --red-soft: #f6dedd;
+  --blue: #2f4a6b;
+  --blue-soft: #e7ecf2;
+  --teal: #4e6e77;
+  --teal-soft: #e5edef;
+  --shadow: 0 1px 2px rgba(29, 36, 38, 0.06), 0 2px 8px rgba(29, 36, 38, 0.04);
+}
+
+body {
+  font-family: "Quicksand", -apple-system, "Segoe UI", Arial, sans-serif;
+  font-weight: 500;
+}
+
+h1, h2, h3,
+.card > .head h2,
+.sec-head h2 {
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+header.app h1 {
+  font-size: 22px;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.card > .head h2 { color: var(--ink); font-size: 15px; }
+.card > .head { background: var(--sand); }
+
+/* Header: RAC logo instead of the orange "RAC" square */
+header.app { border-top: 4px solid var(--orange); }
+header.app img.prod-logo { height: 46px; width: auto; display: block; }
+header.app .title { gap: 16px; }
+header.app .title > div:last-child { border-left: 1px solid var(--line); padding-left: 16px; }
+
+/* Mode bars */
+.modebar.sandpit .tag { background: #f4c63f; color: #1d2426; }   /* Sun Yellow */
+.modebar .msg b { color: #f4c63f; }
+.modebar.production { background: var(--orange); }
+.modebar.production .tag { background: #fff; color: var(--orange); }
+
+/* Cost-per-tonne panel and rate box */
+.cpt { background: var(--orange); }
+.cpt .big { font-family: "Oswald", sans-serif; font-weight: 500; }
+.ratebox { background: var(--sand); border-color: #cc9139; }
+.ratebox .note { color: #7a5410; }
+.massbal { color: #3e5960; border-color: #c9d6d9; }
+
+/* Mode picker cards */
+.pick.sand .pi { background: #1d2426; color: #f4c63f; }
+.pick.prod .pi { background: var(--orange-soft); color: var(--orange); }
+.pick:hover { border-color: var(--orange); }
+.pick .go { color: var(--orange); }
+
+/* Buttons and inputs */
+.btn { font-family: "Quicksand", sans-serif; font-weight: 700; }
+input, select, textarea { font-family: "Quicksand", sans-serif; font-weight: 500; }
+td, .tag-money { font-variant-numeric: tabular-nums; }

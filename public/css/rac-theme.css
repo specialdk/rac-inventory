@@ -1003,3 +1003,73 @@ button .ico,
 .btn-icon[title="Remove"]:hover {
   color: #b42318;
 }
+
+/* ============================================================
+   COMPACT LAYOUT — Stocktake page
+   Hook: body:has(#stocktakeTableBody). The count sheet scrolls
+   inside its own box; headings stay pinned at the top and the
+   TOTAL ADJUSTMENT row stays pinned at the bottom.
+   ============================================================ */
+body:has(#stocktakeTableBody) .container {
+  padding: 1rem 2rem;
+}
+
+body:has(#stocktakeTableBody) .page-header {
+  margin-bottom: 0.75rem !important;
+}
+
+body:has(#stocktakeTableBody) .page-title {
+  font-size: 26px;
+  margin-bottom: 0.15rem;
+}
+
+body:has(#stocktakeTableBody) .form-group {
+  margin-bottom: 0.75rem;
+}
+
+body:has(#stocktakeTableBody) .data-table {
+  max-height: calc(100vh - 440px);
+  min-height: 260px;
+  overflow-y: auto;
+}
+
+#stocktakeTableBody ~ tfoot td,
+body:has(#stocktakeTableBody) .data-table thead th {
+  background: var(--rac-cream);
+}
+
+body:has(#stocktakeTableBody) .data-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0.5rem 0.6rem;
+  line-height: 1.2;
+}
+
+body:has(#stocktakeTableBody) .data-table tfoot td {
+  position: sticky;
+  bottom: -1px;
+  box-shadow: 0 6px 0 var(--rac-cream);
+  z-index: 2;
+  background: var(--rac-cream);
+  border-top: 1px solid var(--rac-line);
+}
+
+#stocktakeTableBody tr {
+  height: auto !important;
+}
+
+#stocktakeTableBody td {
+  padding: 0.25rem 0.5rem !important;
+  font-variant-numeric: tabular-nums;
+}
+
+#stocktakeTableBody input,
+#stocktakeTableBody select {
+  padding: 0.3rem 0.5rem !important;
+}
+
+/* Bottom button row sits right under the sheet */
+body:has(#stocktakeTableBody) .container > div[style*="justify-content: flex-end"] {
+  margin-top: 0.75rem !important;
+}

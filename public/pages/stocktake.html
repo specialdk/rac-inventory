@@ -53,7 +53,7 @@
         "
       >
         <div>
-          <h1 class="page-title">📊 Stocktake Adjustment</h1>
+          <h1 class="page-title">Stocktake Adjustment</h1>
           <p class="page-subtitle">
             Align system inventory with physical stocktake measurements
           </p>
@@ -64,10 +64,9 @@
           </button>
           <button
             class="btn-secondary"
-            style="background:#17a2b8;color:#fff;border:none"
             onclick="saveDraft()"
           >
-            📝 Save Draft
+            <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3"/><rect x="8" y="13" width="8" height="5"/></svg> Save Draft
           </button>
           <button class="btn-primary" onclick="applyStocktake()">
             <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg> Post Stocktake
@@ -87,7 +86,7 @@
         "
       >
         <label class="form-label" style="margin: 0; white-space: nowrap">
-          📂 Resume saved draft
+          <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg> Resume saved draft
         </label>
         <select
           id="resumeDraftSelect"
@@ -189,14 +188,14 @@
             >
               <td colspan="3"><strong>TOTAL ADJUSTMENT</strong></td>
               <td style="text-align: right">
-                <strong id="totalHub">0.0 t</strong>
+                <strong id="totalHub">0.00 t</strong>
               </td>
               <td style="text-align: center">
-                <strong id="totalCount">0.0 t</strong>
+                <strong id="totalCount">0.00 t</strong>
               </td>
               <td></td>
               <td style="text-align: right">
-                <strong id="totalAdjustment">0.0 t</strong>
+                <strong id="totalAdjustment">0.00 t</strong>
               </td>
               <td style="text-align: right">
                 <strong id="totalValue">$0.00</strong>
@@ -235,10 +234,9 @@
         </button>
         <button
           class="btn-secondary btn-lg"
-          style="background:#17a2b8;color:#fff;border:none"
           onclick="saveDraft()"
         >
-          📝 Save Draft
+          <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3"/><rect x="8" y="13" width="8" height="5"/></svg> Save Draft
         </button>
         <button class="btn-primary btn-lg" onclick="applyStocktake()">
           <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg> Post Stocktake Adjustment

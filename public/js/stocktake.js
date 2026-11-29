@@ -33,13 +33,23 @@ function formatCurrency(value) {
   return new Intl.NumberFormat("en-AU", {
     style: "currency",
     currency: "AUD",
-    minimumFractionDigits: 0,
-  }).format(value);
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(parseFloat(value || 0));
 }
 
-// Format number with 1 decimal
+// Format number with 2 decimals (no thousands separators: the stock-on-hand
+// cells are read back with parseFloat, so they must stay plain numbers)
 function formatNumber(value) {
-  return parseFloat(value || 0).toFixed(1);
+  return parseFloat(value || 0).toFixed(2);
+}
+
+// Display-only quantity with thousands separators (totals, messages)
+function formatQty(value) {
+  return parseFloat(value || 0).toLocaleString("en-AU", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
 }
 
 // Format family group name for display
@@ -385,11 +395,11 @@ function calculateTotals() {
   });
 
   document.getElementById("totalHub").textContent =
-    formatNumber(totalHub) + " t";
+    formatQty(totalHub) + " t";
   document.getElementById("totalCount").textContent =
-    formatNumber(totalCount) + " t";
+    formatQty(totalCount) + " t";
   document.getElementById("totalAdjustment").textContent =
-    formatNumber(totalAdjustment) + " t";
+    formatQty(totalAdjustment) + " t";
   document.getElementById("totalValue").textContent = formatMoney2(totalValue);
 
   const totalValueElement = document.getElementById("totalValue");
@@ -794,7 +804,7 @@ async function applyStocktake() {
 
   const confirmed = confirm(
     `Post Stocktake Adjustment?\n\n` +
-      `Total Quantity Change: ${formatNumber(grandQtyAdj)} tonnes\n` +
+      `Total Quantity Change: ${formatQty(grandQtyAdj)} tonnes\n` +
       `Total Value Change: ${formatCurrency(grandValueAdj)}\n\n` +
       `This will create ${adjustments.length} adjustment transactions and update live stock.`
   );
