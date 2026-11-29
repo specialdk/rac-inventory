@@ -79,3 +79,46 @@ header.app .title > div:last-child { border-left: 1px solid var(--line); padding
 .btn { font-family: "Quicksand", sans-serif; font-weight: 700; }
 input, select, textarea { font-family: "Quicksand", sans-serif; font-weight: 500; }
 td, .tag-money { font-variant-numeric: tabular-nums; }
+
+/* ---------- Main navigation bar (matches the rest of the app) ---------- */
+.nav {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-content {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+}
+
+.nav-item {
+  padding: 0.7rem 1.4rem;
+  color: #55524d;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  font-family: "Oswald", sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
+}
+
+.nav-item:hover {
+  color: var(--orange);
+  background: var(--bg);
+}
+
+.nav-item.active {
+  color: var(--orange);
+  border-bottom-color: var(--orange);
+  background: var(--sand);
+}
+
+.nav-item .ico { width: 17px; height: 17px; opacity: 0.75; }
+.nav-item.active .ico { opacity: 1; }
